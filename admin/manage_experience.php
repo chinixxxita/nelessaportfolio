@@ -1,3 +1,4 @@
+
 <?php
 require_once '../config.php';
 require_once '../functions.php';
@@ -51,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare(
                 "UPDATE experience
-                 SET entry_type = ?, title = ?, organization = ?,
+                 SET entry_type = ?, position = ?, organization = ?,
                      start_date = ?, end_date = ?, description = ?
                  WHERE id = ?"
             );
@@ -68,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt = $pdo->prepare(
                 "INSERT INTO experience
-                 (entry_type, title, organization, start_date, end_date, description)
+                 (entry_type, position, organization, start_date, end_date, description)
                  VALUES (?, ?, ?, ?, ?, ?)"
             );
 
@@ -105,7 +106,6 @@ require_once '_header.php';
 <h3><?= $editExperience ? 'Edit Entry' : 'Add New Entry' ?></h3>
 
 <form method="POST">
-
     <input type="hidden" name="id"
         value="<?= e($editExperience['id'] ?? '') ?>">
 
@@ -124,7 +124,7 @@ require_once '_header.php';
 
     <label>Title / Position</label>
     <input type="text" name="title"
-        value="<?= e($editExperience['title'] ?? '') ?>" required>
+        value="<?= e($editExperience['position'] ?? '') ?>" required>
 
     <label>Organization / School</label>
     <input type="text" name="organization"
@@ -144,7 +144,6 @@ require_once '_header.php';
     <button type="submit">
         <?= $editExperience ? 'Update Entry' : 'Add Entry' ?>
     </button>
-
 </form>
 
 <h3>Existing Experience</h3>
@@ -166,7 +165,7 @@ require_once '_header.php';
         <?php foreach ($experiences as $experience): ?>
             <tr>
                 <td><?= e($experience['entry_type']) ?></td>
-                <td><?= e($experience['title']) ?></td>
+                <td><?= e($experience['position']) ?></td>
                 <td><?= e($experience['organization']) ?></td>
                 <td><?= e($experience['start_date']) ?></td>
                 <td><?= e($experience['end_date'] ?? 'Present') ?></td>
