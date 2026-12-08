@@ -149,7 +149,7 @@ $initials = strtoupper(substr(trim($name), 0, 1)) ?: 'N';
   <div class="section-heading"><p class="eyebrow">MY JOURNEY</p><h2>Experience & <em>education</em></h2></div>
   <div class="timeline">
   <?php if ($experience): foreach ($experience as $item): ?>
-    <article class="timeline-item"><span class="timeline-dot"></span><div><p class="eyebrow"><?= e($item['start_date']) ?> <?= $item['end_date'] ? '— '.e($item['end_date']) : '— PRESENT' ?></p><h3><?= e($item['title']) ?></h3><h4><?= e($item['organization']) ?></h4><p><?= e($item['description']) ?></p></div></article>
+    <article class="timeline-item"><span class="timeline-dot"></span><div><p class="eyebrow"><?= e($item['start_date']) ?> <?= $item['end_date'] ? '— '.e($item['end_date']) : '— PRESENT' ?></p><h3><?= e($item['position']) ?></h3><h4><?= e($item['organization']) ?></h4><p><?= e($item['description']) ?></p></div></article>
   <?php endforeach; else: ?>
     <article class="timeline-item"><span class="timeline-dot"></span><div><p class="eyebrow">CURRENT STUDIES</p><h3>Bachelor of Science in Information Technology</h3><h4>College Student</h4><p>Developing knowledge in web systems, programming, databases, and information security.</p></div></article>
     <article class="timeline-item"><span class="timeline-dot"></span><div><p class="eyebrow">PRACTICAL EXPERIENCE</p><h3>CCTV Installer and Technician</h3><h4>Hands-on Technical Experience</h4><p>Installed and repaired CCTV camera systems; performed cable installation, wiring, and maintenance; assisted in troubleshooting CCTV and network connections.</p></div></article>
