@@ -1,4 +1,3 @@
-
 <?php
 // Database connection for local XAMPP and Render + TiDB
 
