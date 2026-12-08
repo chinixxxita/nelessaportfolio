@@ -49,7 +49,7 @@ $info = $info ?: [];
 ?>
 <div class="admin-top"><div><p class="eyebrow">PROFILE SETTINGS</p><h1>Personal Info</h1><p>Edit the information shown in your public portfolio.</p></div></div><?php show_flash(); ?>
 <form class="panel" method="post" enctype="multipart/form-data">
-<div class="profile-upload"><div class="current-photo"><?php if (!empty($info['profile_picture'])): ?><img src="../<?= e($info['profile_picture']) ?>" alt="Current profile picture"><?php else: ?><span>NM</span><?php endif; ?></div><div class="field"><label>PROFILE PICTURE (JPG, PNG, WEBP — MAX 5 MB)</label><input type="file" name="profile_picture" accept="image/jpeg,image/png,image/webp"><small class="muted">Choose a new photo to replace your current profile picture.</small></div></div><div class="form-grid">
+<div class="profile-upload"><div class="current-photo"><img src="../assets/images/nelessa-profile.webp" alt="Bundled public profile picture"></div><div class="field"><label>PUBLIC PROFILE PICTURE</label><small class="muted">This photo is bundled with the website at assets/images/nelessa-profile.webp, so it remains available after Render restarts and redeploys. To change it, replace that image file in your project and push the update to GitHub.</small></div></div><div class="form-grid">
 <?php
 $inputs = [
 'full_name'=>'Full name','title'=>'Professional title','short_bio'=>'Short introduction','about_me'=>'About me','education'=>'Education','location'=>'Location','career_interest'=>'Career interests','email'=>'Email address','phone'=>'Phone number'

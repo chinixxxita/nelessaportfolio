@@ -25,9 +25,6 @@ INSTALLATION
 6. Open the website: http://localhost/Nelessa_Dynamic_Portfolio/
 7. Open the admin page: http://localhost/Nelessa_Dynamic_Portfolio/admin/login.php
 
-DEMO ADMIN CREDENTIALS
-Username: admin
-Password: password
 
 IMPORTANT SECURITY NOTE
 The included login is a demo account for local class testing. Change the demo password before deployment. Do not publish this demo password on a live website.
@@ -35,7 +32,7 @@ The included login is a demo account for local class testing. Change the demo pa
 CUSTOMIZATION
 - Update Personal Info from the Admin Dashboard.
 - Add/edit/delete skills, projects, and experience through the dashboard.
-- Replace the initials portrait block in the hero section with a real profile photo if desired.
+- The public profile photo is stored in assets/images/nelessa-profile.webp and is served as a bundled static asset. Replace this file to update the photo; commit and push the change so Render includes it on every deploy.
 - Update the email address and other sample profile information before submission.
 
 SUBMISSION

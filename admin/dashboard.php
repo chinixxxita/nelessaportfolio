@@ -12,11 +12,7 @@ $personalCount = $profile ? 1 : 0;
 <?php show_flash(); ?>
 <section class="profile-card panel">
     <div class="profile-avatar">
-        <?php if (!empty($profile['profile_picture'])): ?>
-            <img src="../<?= e($profile['profile_picture']) ?>" alt="Profile picture">
-        <?php else: ?>
-            <span><?= e(strtoupper(substr($profile['full_name'] ?? 'NM', 0, 1))) ?></span>
-        <?php endif; ?>
+        <img src="../assets/images/nelessa-profile.webp" alt="Public profile picture">
     </div>
     <div class="profile-details">
         <p class="eyebrow">NM PROFILE</p>

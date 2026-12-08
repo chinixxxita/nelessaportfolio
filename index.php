@@ -34,11 +34,7 @@ $initials = strtoupper(substr(trim($name), 0, 1)) ?: 'N';
 <section class="nm-profile section-wrap" id="profile" aria-label="NM Profile">
   <div class="nm-profile-card">
     <div class="nm-profile-photo">
-      <?php if (!empty($info['profile_picture'])): ?>
-        <img src="<?= e($info['profile_picture']) ?>" alt="Profile photo of <?= e($name) ?>">
-      <?php else: ?>
-        <span><?= e($initials) ?></span>
-      <?php endif; ?>
+      <img src="assets/images/nelessa-profile.webp" alt="Profile photo of <?= e($name) ?>" width="112" height="112">
     </div>
     <div class="nm-profile-content">
       <p class="nm-profile-label">NM PROFILE</p>
