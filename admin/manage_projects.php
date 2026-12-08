@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/_header.php';
+require_once __DIR__ . '/../functions.php';
+
+require_login();
 
 $error = '';
 
@@ -92,6 +94,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $rows = $pdo->query(
     "SELECT * FROM projects ORDER BY id DESC"
 )->fetchAll();
+
+require_once __DIR__ . '/_header.php';
 ?>
 
 <div class="admin-top">
