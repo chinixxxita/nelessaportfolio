@@ -32,7 +32,7 @@ if (isset($_GET['edit'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($_POST['id'] ?? 0);
     $entry_type = $_POST['entry_type'] ?? 'Work';
-    $title = trim($_POST['title'] ?? '');
+    $position = trim($_POST['position'] ?? '');
     $organization = trim($_POST['organization'] ?? '');
     $start_date = $_POST['start_date'] ?? '';
     $end_date = $_POST['end_date'] ?? '';
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (
         !in_array($entry_type, ['Work', 'Education'], true) ||
-        $title === '' ||
+        $position === '' ||
         $organization === '' ||
         $start_date === ''
     ) {
@@ -51,14 +51,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare(
                 "UPDATE experience
-                 SET entry_type = ?, title = ?, organization = ?,
+                 SET entry_type = ?, position = ?, organization = ?,
                      start_date = ?, end_date = ?, description = ?
                  WHERE id = ?"
             );
 
             $stmt->execute([
                 $entry_type,
-                $title,
+                $position,
                 $organization,
                 $start_date,
                 $end_date,
@@ -68,13 +68,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt = $pdo->prepare(
                 "INSERT INTO experience
-                 (entry_type, title, organization, start_date, end_date, description)
+                 (entry_type, position, organization, start_date, end_date, description)
                  VALUES (?, ?, ?, ?, ?, ?)"
             );
 
             $stmt->execute([
                 $entry_type,
-                $title,
+                $position,
                 $organization,
                 $start_date,
                 $end_date,
@@ -122,9 +122,9 @@ require_once '_header.php';
         </option>
     </select>
 
-    <label>Title / Position</label>
-    <input type="text" name="title"
-        value="<?= e($editExperience['title'] ?? '') ?>" required>
+    <label>Position / Degree</label>
+    <input type="text" name="position"
+        value="<?= e($editExperience['position'] ?? '') ?>" required>
 
     <label>Organization / School</label>
     <input type="text" name="organization"
@@ -153,7 +153,7 @@ require_once '_header.php';
     <thead>
         <tr>
             <th>Type</th>
-            <th>Title</th>
+            <th>Position</th>
             <th>Organization</th>
             <th>Start Date</th>
             <th>End Date</th>
@@ -166,7 +166,7 @@ require_once '_header.php';
         <?php foreach ($experiences as $experience): ?>
             <tr>
                 <td><?= e($experience['entry_type']) ?></td>
-                <td><?= e($experience['title']) ?></td>
+                <td><?= e($experience['position']) ?></td>
                 <td><?= e($experience['organization']) ?></td>
                 <td><?= e($experience['start_date']) ?></td>
                 <td><?= e($experience['end_date'] ?? 'Present') ?></td>
